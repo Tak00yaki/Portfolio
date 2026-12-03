@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useState } from "react";
 
 // Site-wide "chaos level", picked with the dial in the navbar.
-// 0 = calm (default), 1 = the chibi F1 grid races round the edges. 2-5 are locked for now.
+// 0 = calm (default), 1 = a chibi F1 pit stop in the middle of the screen every 30s,
+// 2 = pixel eggs thrown at the screen (no race). 3-5 are locked for now.
 // The choice is remembered per visitor in localStorage.
 
 export const LEVEL_COUNT = 6;
-export const UNLOCKED = [0, 1];
+export const UNLOCKED = [0, 1, 2];
 const KEY = "kk-chaos-level";
 
 function readLevel() {

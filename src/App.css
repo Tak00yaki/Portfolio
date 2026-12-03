@@ -1399,3 +1399,419 @@ section {
     top: 84px;
   }
 }
+
+/* ---------- egg toss (chaos level 2) ---------- */
+.eggs {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eggs__egg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.eggs__egg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.eggs__flying {
+  animation: egg-fly var(--fly) cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+}
+
+.eggs__splat {
+  transform-origin: 50% 40%;
+  animation:
+    egg-splat 180ms steps(3) forwards,
+    egg-drip var(--stay) steps(12) forwards;
+}
+
+@keyframes egg-fly {
+  from {
+    transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(1.9);
+  }
+  to {
+    transform: translate(0, 0) rotate(var(--spin)) scale(1);
+  }
+}
+
+@keyframes egg-splat {
+  from {
+    scale: 0.4 0.7;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes egg-drip {
+  0%,
+  45% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 28px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eggs__flying {
+    animation-duration: 1ms;
+  }
+}
+
+/* ---------- pit stop (chaos level 1) ----------
+   Each stop: a team radio card (4s), then the side-on pit stop, one 6s timeline
+   (--pit-total, matches PIT_MS in PitStop.js):
+   0-0.4s lane appears · 0.3-1.2s car drives in · 1.35s jacks up · 1.45-2.15s tyres
+   swapped · 3.4s jacks down, light goes green · 3.5-4.1s car launches · 5.4-6s fade. */
+.pit {
+  --pit-total: 6s;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+  font-size: clamp(7px, 1.2vw, 14px);
+}
+
+/* team radio card */
+.radio {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26em;
+  padding: 1.6em 0 1.8em;
+  translate: -50% -50%;
+  background: #17171c;
+  border: 0.15em solid #2a2a31;
+  box-shadow: 0.5em 0.5em 0 rgba(0, 0, 0, 0.45), 0 0 0 0.15em var(--accent);
+  animation: radio-in 4s both;
+}
+
+.radio__title {
+  margin: 0 1.6em 0.6em;
+  text-align: right;
+  font-family: Bungee, sans-serif;
+  line-height: 0.95;
+}
+
+.radio__title span {
+  display: block;
+  font-size: 2.6em;
+  color: var(--accent);
+}
+
+.radio__title span + span {
+  color: #ffffff;
+}
+
+.radio__band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 5.2em;
+  padding: 0 1.6em 0.6em;
+}
+
+/* stepped strip behind the number, like a pixel staircase */
+.radio__band::before {
+  content: "";
+  position: absolute;
+  inset: 1.4em 0 0;
+  background: color-mix(in srgb, var(--accent) 22%, #17171c);
+  clip-path: polygon(0 30%, 34% 30%, 34% 15%, 52% 15%, 52% 40%, 64% 40%, 64% 52%, 82% 52%, 82% 66%, 100% 66%, 100% 100%, 0 100%);
+}
+
+.radio__num {
+  position: relative;
+  height: 4.6em;
+  width: auto;
+  fill: var(--accent);
+}
+
+.radio__wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 2.6em;
+  margin-bottom: 1.4em;
+}
+
+.radio__wave i {
+  width: 0.45em;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 50% 50%;
+  animation: radio-wave 0.42s steps(3) infinite alternate;
+}
+
+.radio__quote {
+  margin: 1.4em 1.6em 0;
+  min-height: 4.8em;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.radio__caret {
+  animation: pit-flash 0.5s steps(2) infinite;
+}
+
+@keyframes radio-in {
+  0% { opacity: 0; translate: -50% -50%; scale: 0.6 0.05; }
+  6% { opacity: 1; scale: 1 0.05; }
+  10% { scale: 1 1; }
+  90% { opacity: 1; translate: -50% -50%; scale: 1 1; }
+  100% { opacity: 0; translate: -46% -50%; scale: 1 0.05; }
+}
+
+@keyframes radio-wave {
+  from { scale: 1 0.2; }
+  to { scale: 1 1; }
+}
+
+/* side-on pit stop */
+.pit__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24em;
+  height: 10.6em;
+  transform: translate(-50%, -30%);
+}
+
+.pit__stage > *,
+.pit__wheel > i {
+  animation-duration: var(--pit-total);
+  animation-fill-mode: both;
+}
+
+.pit__lane {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 0.4em);
+  width: 100vw;
+  height: 3.6em;
+  translate: -50% 0;
+  border-top: 0.25em solid #f4f4f4;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 15em), var(--team) calc(50% - 15em) calc(50% + 15em), transparent 0) 0 0.9em / 100% 0.35em no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 2em, transparent 2em 4em) 0 2.8em / 100% 0.2em no-repeat,
+    rgba(28, 26, 24, 0.85);
+  box-shadow: 0 0.6em 1.5em rgba(0, 0, 0, 0.5);
+  animation-name: pit-box;
+}
+
+.pit__timer {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1.6em);
+  translate: -50% 0;
+  min-width: 13em;
+  padding: 0.5em 1em 0.6em;
+  text-align: center;
+  font-family: Bungee, sans-serif;
+  color: #fff;
+  background: #141210;
+  border: 0.2em solid var(--team);
+  box-shadow: 0.3em 0.3em 0 var(--team-2);
+  animation-name: pit-box;
+}
+
+.pit__timer span {
+  display: block;
+  font-size: 0.8em;
+  letter-spacing: 0.2em;
+  color: var(--team-3);
+}
+
+.pit__timer b {
+  display: block;
+  font-size: 2.2em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pit__timer small {
+  display: block;
+  font-size: 0.75em;
+  opacity: 0.85;
+}
+
+.pit__timer.is-done b {
+  color: #3dff7a;
+  animation: pit-flash 0.25s steps(2) 3;
+}
+
+/* the release light: red while the crew works, green when the car can go */
+.pit__lamp {
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  border: 0.12em solid #000;
+  animation: pit-lamp var(--pit-total) both;
+}
+
+.pit__crew {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  width: 7.4em;
+  height: 5.2em;
+  filter: drop-shadow(0.15em 0.2em 0 rgba(0, 0, 0, 0.45));
+  animation-name: pit-crew;
+}
+
+.pit__crew svg,
+.pit__body svg,
+.pit__tyre svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pit__car {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  animation-name: pit-drive;
+}
+
+.pit__lift {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0.15em 0.3em 0 rgba(0, 0, 0, 0.5));
+  animation: pit-lift var(--pit-total) both;
+}
+
+.pit__body {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pit__wheel {
+  position: absolute;
+}
+
+.pit__wheel > i {
+  position: absolute;
+  inset: 0;
+}
+
+.pit__hub {
+  inset: 28% !important;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c9ced6 0 30%, #3a3632 32% 100%);
+  border: 0.12em solid #111;
+  animation-name: pit-hub;
+}
+
+.pit__tyre--old {
+  animation-name: pit-tyre-off;
+}
+
+.pit__tyre--new {
+  animation-name: pit-tyre-on;
+}
+
+.pit__spark {
+  inset: 50% auto auto 50% !important;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 10deg, #fff6a8 0 6%, transparent 0 17%, #ffd400 0 23%, transparent 0 34%, #fff 0 40%, transparent 0 51%,
+      #ffd400 0 57%, transparent 0 68%, #fff6a8 0 74%, transparent 0 85%, #fff 0 91%, transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 0 25%, #000 26% 70%, transparent 71%);
+  mask: radial-gradient(circle, transparent 0 25%, #000 26% 70%, transparent 71%);
+  animation-name: pit-spark;
+}
+
+@keyframes pit-box {
+  0% { opacity: 0; }
+  6.7%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pit-drive {
+  0%, 5% { translate: calc(-50vw - 30em) 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  20%, 58% { translate: 0 0; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  68.3%, 100% { translate: calc(50vw + 30em) 0; }
+}
+
+@keyframes pit-lift {
+  0%, 22% { translate: 0 0; }
+  24%, 56% { translate: 0 -0.7em; }
+  58%, 100% { translate: 0 0; }
+}
+
+@keyframes pit-crew {
+  0% { opacity: 0; translate: var(--wait) 0; }
+  6.7%, 19% { opacity: 1; translate: var(--wait) 0; }
+  22%, 56% { opacity: 1; translate: 0 0; }
+  61%, 90% { opacity: 1; translate: var(--wait) 0; }
+  100% { opacity: 0; translate: var(--wait) 0; }
+}
+
+/* old tyres roll in on the car, then get pulled off towards the crowd */
+@keyframes pit-tyre-off {
+  0%, 5% { opacity: 1; rotate: 0deg; translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  20%, 24% { opacity: 1; rotate: 900deg; translate: 0 0; scale: 1; }
+  29% { opacity: 0; rotate: 900deg; translate: calc(var(--out) * 2.5em) 1.2em; scale: 1.25; }
+  100% { opacity: 0; rotate: 900deg; translate: calc(var(--out) * 2.5em) 1.2em; scale: 1.25; }
+}
+
+@keyframes pit-tyre-on {
+  0%, 31% { opacity: 0; rotate: 0deg; translate: calc(var(--out) * 2.5em) 1.2em; scale: 1.25; }
+  36%, 58% { opacity: 1; rotate: 0deg; translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  68.3%, 100% { opacity: 1; rotate: 1080deg; translate: 0 0; scale: 1; }
+}
+
+@keyframes pit-hub {
+  0%, 23.5% { opacity: 0; }
+  24.5%, 35.5% { opacity: 1; }
+  36.5%, 100% { opacity: 0; }
+}
+
+@keyframes pit-spark {
+  0%, 22.5% { opacity: 0; scale: 0.4; rotate: 0deg; }
+  24% { opacity: 1; scale: 1; }
+  26.5% { opacity: 0; scale: 1.2; rotate: 140deg; }
+  34.5% { opacity: 0; scale: 0.4; rotate: 0deg; }
+  36% { opacity: 1; scale: 1; }
+  38.5%, 100% { opacity: 0; scale: 1.2; rotate: -140deg; }
+}
+
+@keyframes pit-lamp {
+  0%, 56% { background: #ff2b2b; box-shadow: 0 0 0.6em #ff2b2b; }
+  57%, 100% { background: #3dff7a; box-shadow: 0 0 0.6em #3dff7a; }
+}
+
+@keyframes pit-flash {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pit__spark { display: none; }
+  .radio__wave i { animation: none; }
+}

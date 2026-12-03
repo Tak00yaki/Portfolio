@@ -11,7 +11,7 @@ export const translations = {
     chaos: {
       label: "CHAOS",
       hint: "How much chaos can you handle?",
-      levels: ["CALM", "GRID RACE"],
+      levels: ["CALM", "PIT STOP", "EGG TOSS"],
       locked: "IN THE GARAGE",
       spin: "SPIN",
       spinning: "SPINNING...",
@@ -198,7 +198,7 @@ export const translations = {
     chaos: {
       label: "カオス",
       hint: "どれくらいのカオスに耐えられる？",
-      levels: ["おだやか", "グリッドレース"],
+      levels: ["おだやか", "ピットストップ", "たまご投げ"],
       locked: "ガレージで準備中",
       spin: "スピン",
       spinning: "回転中...",

@@ -365,3 +365,28 @@ export function carSVG(d, dir = "down", inst = "") {
   <g transform="translate(${40 - 105 * k} ${hy - 104 * k}) scale(${k})">${head(id, d)}</g>
 </svg>`;
 }
+
+// Side-on car, nose pointing right, for the pit stop. viewBox 0 -6 240 106, ground at y=100.
+// The wheels are left out: the pit stop draws them itself so it can swap them.
+// Rear wheel centre (56, 74) r24, front wheel centre (196, 77) r21.
+export function sideCarSVG(d, inst = "") {
+  const id = `side-${d.code}${inst}`;
+  const t = TEAMS[d.team];
+  const k = 0.3;
+  return `<svg viewBox="0 -6 240 106" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  ${defs(id)}
+  <g transform="translate(${130 - CX * k} ${20 - CY * k}) scale(${k})">${head(id, d)}</g>
+  <rect x="8" y="22" width="10" height="44" rx="2" fill="${t.panel}" ${O(2.6)}/>
+  <rect x="3" y="15" width="36" height="10" rx="2" fill="${t.suit}" ${O(2.6)}/>
+  <rect x="26" y="72" width="196" height="7" rx="2" fill="#1b1b1b" ${O(2.2)}/>
+  <path d="M20 72 L20 50 Q22 40 40 36 L98 30 Q108 26 112 34 L150 34 Q157 34 160 44 L206 54 Q228 58 236 68 L236 72 Z" fill="${t.suit}" ${O(2.6)}/>
+  <path d="M70 68 Q72 50 96 47 L148 49 Q160 51 158 68 Z" fill="${t.panel}" ${O(2.2)}/>
+  <path d="M28 59 Q80 53 108 55 M162 57 L230 67" stroke="${t.pipe}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M84 30 Q86 16 100 15 L110 15 Q112 24 110 32 Z" fill="${t.panel}" ${O(2.2)}/>
+  <rect x="208" y="74" width="31" height="7" rx="2" fill="${t.panel}" ${O(2.4)}/>
+  <rect x="232" y="61" width="7" height="20" rx="2" fill="${t.panel}" ${O(2.2)}/>
+  <path d="M114 36 Q118 16 138 15 Q156 16 160 44" stroke="#1b1b1b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="52" cy="53" r="9.5" fill="#ffffff" ${O(2.2)}/>
+  <text x="52" y="57" text-anchor="middle" font-family="Bungee, sans-serif" font-size="9.5" fill="${INK}">${d.num}</text>
+</svg>`;
+}

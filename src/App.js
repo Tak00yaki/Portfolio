@@ -5,19 +5,22 @@ import About from "./components/About";
 import Interests from "./components/Interests";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
-import RacingBorder from "./components/RacingBorder";
+import PitStop from "./components/PitStop";
 import StartLights from "./components/StartLights";
+import EggToss from "./components/EggToss";
 import NightSky from "./components/NightSky";
 import { ChaosProvider, useChaos } from "./chaos/ChaosContext";
 import { LanguageProvider } from "./i18n/LanguageContext";
 import "./App.css";
 
-// Chaos level 1: the chibi F1 grid races round the edges, after the start lights
+// Chaos level 1: after the start lights, a chibi car pits in the middle of the screen every 30s.
+// Level 2 swaps the pit stop for pixel eggs thrown at the screen. Only one level's effect runs at a time.
 function ChaosLayer() {
   const { level, lights } = useChaos();
   return (
     <>
-      {level >= 1 && lights !== "on" && <RacingBorder />}
+      {level === 1 && lights !== "on" && <PitStop />}
+      {level === 2 && <EggToss />}
       <StartLights />
     </>
   );
